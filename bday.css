@@ -1,0 +1,1208 @@
+
+   body {
+    background: radial-gradient(circle, #fff5f8 0%, #ffdde1 100%);
+    margin: 0;
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+}
+
+#confetti {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+    text-align: center;
+    max-width: 350px;
+    border: 3px solid #f06292;
+    z-index: 10;
+}
+
+.bounce {
+    color: #d81b60;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+.photo-container {
+    background: white;
+    padding: 10px 10px 30px 10px; /* More padding at bottom for the 'Polaroid' look */
+    border: 1px solid #ddd;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transform: rotate(-3deg); /* Slight tilt for the aesthetic */
+    transition: transform 0.3s ease;
+    display: inline-block;
+    margin: 20px 0;
+}
+
+.photo-container:hover {
+    transform: rotate(0deg) scale(1.05); /* Straightens and grows when she hovers */
+}
+
+.profile-pic {
+    width: 180px; /* Adjusted size */
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+button {
+    background: #f06292;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #e91e63;
+}
+
+.hidden { display: none; }
+
+#message-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff5f8;
+    border-radius: 15px;
+    color: #ad1457;
+    border-left: 5px solid #f06292;
+    animation: fadeIn 1s;
+}
+
+#message-box {
+    transition: all 0.5s ease-in-out;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #f06292;
+}
+
+.stat-item span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #d81b60;
+    display: block;
+}
+
+.stat-item p {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 5px 0 0 0;
+}
+
+/* Floating Balloons Animation */
+.balloon {
+    position: absolute;
+    font-size: 3rem;
+    animation: float 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+.balloon-left { left: -50px; top: 10%; animation-delay: 0.5s; }
+.balloon-right { right: -50px; top: 15%; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(5deg); }
+    50% { transform: translateY(-20px) rotate(-5deg); }
+}
+
+/* Glowing Cake */
+.cake-container {
+    font-size: 4rem;
+    position: relative;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.cake {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+}
+
+.glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255,182,193,0.8) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+}
+
+/* Making the card look more like a gift */
+.card {
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Increased from the previous small size */
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    /* This ensures content doesn't fly off the top */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.vibe-selector {
+    margin-top: 20px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+
+.vibe-selector p {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.vibe-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.vibe-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.vibe-btn:hover { transform: scale(1.2); }
+
+/* Vibe Colors */
+.pink { background-color: #ff69b4; }
+.blue { background-color: #00bcd4; }
+.purple { background-color: #9c27b0; }
+.dark { background-color: #2c3e50; }
+
+/* Smooth transition for the whole page */
+body {
+    transition: background 0.5s ease;
+}
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fff5f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Stays on top of everything */
+    transition: opacity 1s ease, visibility 1s;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.heart-loader {
+    font-size: 5rem;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+#loader-text {
+    color: #d81b60;
+    font-family: 'Dancing Script', cursive;
+    margin-top: 20px;
+}
+
+/* Class to hide the preloader */
+.preloader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+#unlock-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    transition: all 0.3s ease;
+    animation: pulseGlow 2s infinite;
+}
+
+#unlock-btn:hover {
+    transform: scale(1.1);
+    background: #ff1493;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.6); }
+    50% { box-shadow: 0 0 30px rgba(255, 105, 180, 0.9); }
+    100% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.6); }
+}
+body {
+    cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym46.cur'), auto;
+}
+
+/* Container for all background items */
+.bg-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Allows you to still click the buttons on the card */
+    z-index: -1;
+}
+
+/* Positioning the groups */
+.side-group {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.left { left: 5%; }
+.right { right: 5%; }
+
+/* Balloon Cluster Look */
+.balloon-cluster {
+    font-size: 4rem;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+/* Large Gift Boxes at the bottom */
+.gift-box {
+    font-size: 6rem;
+    margin-top: -20px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+}
+
+/* Swaying Animation for Balloons */
+@keyframes sway {
+    from { transform: rotate(-5deg) translateY(0); }
+    to { transform: rotate(5deg) translateY(-15px); }
+}
+
+/* Sparkles scattered in background */
+.sparkles {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+.top-decorations {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.corner-cluster {
+    position: absolute;
+    font-size: 3.5rem;
+    filter: drop-shadow(2px 5px 10px rgba(0,0,0,0.1));
+}
+
+.left-top { left: -10px; top: -10px; transform: rotate(-15deg); }
+.right-top { right: -10px; top: -10px; transform: rotate(15deg); }
+
+body {
+    background-color: #ffdde1;
+    background-image: radial-gradient(#ffffff 10%, transparent 10%),
+                      radial-gradient(#ff69b4 10%, transparent 10%);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    /* This creates a subtle "polka dot" confetti effect */
+}
+
+.certificate {
+    margin-top: 30px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    position: relative;
+    animation: slideUp 1s ease-out;
+}
+
+.cert-border {
+    border: 5px double #d4af37; /* Gold color */
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.cert-content h3 {
+    font-family: 'Times New Roman', serif;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.recipient-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ff1493;
+    margin: 10px 0;
+    border-bottom: 2px solid #eee;
+    display: inline-block;
+}
+
+.cert-stat {
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+}
+
+.title-award {
+    color: #d81b60;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.signature {
+    border-top: 1px solid #333;
+    padding-top: 5px;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+#download-btn {
+    margin: 20px auto;
+    display: block;
+    padding: 10px 20px;
+    background-color: #d4af37;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* This is the magic part for "Downloading" */
+@media print {
+    /* 1. Hide the browser's default header (date) and footer (URL) */
+    @page {
+        margin: 0;
+    }
+    
+    body {
+        margin: 1cm; /* Gives a clean border around the page */
+    }
+
+    /* 2. Force the certificate to stay on one page */
+    .certificate {
+        page-break-inside: avoid;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        border: 10px double #d4af37 !important; /* Ensure gold border shows */
+        background-color: white !important;
+        -webkit-print-color-adjust: exact; /* Forces colors/images to show up */
+    }
+
+    /* 3. Hide everything else (Balloons, Buttons, Music player) */
+    #preloader, .bg-decorations, #open-btn, #download-btn, .vibe-selector, .photo-container {
+        display: none !important;
+    }
+}
+.certificate {
+    padding: 20px; /* Gives the 'camera' some breathing room */
+    display: block; 
+    overflow: hidden; /* Prevents weird scrollbars in the image */
+    background: white;
+}
+.certificate {
+    background: #ffffff !important; /* Forces solid white background */
+    color: #333 !important; /* Darker default text for clarity */
+    padding: 30px;
+    border: 10px double #d4af37 !important;
+    box-sizing: border-box; /* Prevents border from being cut off */
+}
+
+/* Make sure the name and title are extra vibrant for the image */
+.recipient-name {
+    color: #ff1493 !important; /* Deep Pink */
+    text-shadow: 0px 0px 1px rgba(0,0,0,0.1); /* Adds slight definition */
+}
+
+.title-award {
+    color: #c2185b !important; /* Deep Rose */
+}
+.certificate p, .certificate h3, .certificate h4 {
+    font-weight: 600 !important;
+}
+/* Ensure the text is thick enough for the 'camera' to see it */
+.certificate h2, .certificate h3, .certificate h4 {
+    -webkit-text-stroke: 0.5px rgba(0,0,0,0.1); /* Subtle outline to define letters */
+}
+
+.recipient-name {
+    color: #ff1493 !important; /* Force a deeper pink */
+    font-weight: bold !important;
+}
+
+.cert-border {
+    background: white !important;
+}
+.certificate p, .certificate span {
+    font-weight: 700 !important; /* Makes the 'ghost' text much thicker */
+    color: #444 !important;    /* Changes light gray to a visible dark gray */
+}
+
+.cert-border {
+    background-color: white !important;
+    border-width: 8px !important;
+}
+
+.recipient-name {
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1); /* Helps the pink stand out */
+}
+
+#message-box {
+    width: 100%;
+    margin-top: 20px;
+    /* Helps keep the scroll internal to the card if it gets too long */
+    max-height: 80vh; 
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Make the photo container a bit smaller so it fits better with the cert */
+.photo-container {
+    width: 150px; 
+    height: auto;
+    margin: 10px auto;
+}
+
+.profile-pic {
+    width: 100%;
+    height: auto;
+}
+
+.certificate {
+    width: 100%;
+    max-width: 600px; /* Makes the cert nice and big */
+    margin: 30px auto;
+    box-sizing: border-box;
+}
+
+.cert-border {
+    padding: 40px; /* More internal space for that 'official' look */
+}
+
+#quest-box {
+    background: #fff0f5;
+    padding: 30px;
+    border: 3px dashed #ff69b4;
+    border-radius: 15px;
+    margin: 20px auto;
+    max-width: 500px;
+    animation: fadeIn 0.5s;
+}
+
+#quest-answer {
+    padding: 12px;
+    width: 80%;
+    border: 2px solid #ffb6c1;
+    border-radius: 25px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+#quest-box button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#message-box {
+    width: 100%;
+    max-height: 70vh; /* Keeps it from getting too tall */
+    overflow-y: auto; /* Adds a scrollbar INSIDE the card if needed */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Make sure the Birthday Title and Photo stay at the top */
+.card-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 5;
+    width: 100%;
+}
+.card {
+    width: 95%; 
+    max-width: 900px; /* Widened to fit the certificate perfectly */
+    min-height: 500px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 30px;
+}
+.card {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    /* This is the key: it allows the card to expand downwards */
+    display: block; 
+    min-height: auto;
+}
+
+#message-box {
+    width: 100%;
+    margin-top: 30px;
+    /* Removed the 'hidden' height constraints so everything shows up */
+    display: none; 
+}
+
+/* Ensure the photo stays a reasonable size */
+.photo-container {
+    width: 200px;
+    margin: 20px auto;
+    display: block;
+}
+
+/* This ensures that if we use style.display = 'block', it wins over everything else */
+#message-box:not(.hidden) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ensure the certificate inside isn't accidentally hidden */
+.certificate {
+    display: block !important;
+    margin-top: 20px;
+}
+.hidden {
+    display: none !important;
+}
+
+/* Add this to force the show */
+#message-box:not(.hidden) {
+    display: block !important;
+}
+
+.wish-jar-section {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+}
+
+.jar-container {
+    position: relative;
+    width: 120px;
+    height: 160px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.jar-container:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.jar {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px 20px 50px 50px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jar-cap {
+    width: 80px;
+    height: 15px;
+    background: #d4af37;
+    margin: 0 auto -5px;
+    border-radius: 5px;
+}
+
+.jar-label {
+    background: white;
+    padding: 2px 10px;
+    font-size: 0.7rem;
+    border: 1px solid #ddd;
+    margin-top: -60px;
+    position: relative;
+    z-index: 5;
+    font-weight: bold;
+    color: #d81b60;
+}
+
+#wish-display {
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 15px;
+    border: 2px solid #ff69b4;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #d81b60;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.time-capsule-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: #fdf2f8;
+    border-radius: 30px;
+    border: 2px solid #fbcfe8;
+}
+
+#capsule-text {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #f9a8d4;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+    resize: none;
+    box-sizing: border-box;
+}
+
+#capsule-sealed {
+    text-align: center;
+    padding: 20px;
+}
+
+.capsule-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: pulse 2s infinite;
+}
+
+.memory-lane {
+    margin: 40px 0;
+    width: 100%;
+}
+
+.gallery-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--deep-pink);
+    margin-bottom: 20px;
+}
+
+.photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.memory-card {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    width: 160px; /* Adjust size based on your photos */
+    transition: all 0.3s ease;
+}
+
+/* Give them slightly different tilts for a "scattered" look */
+.memory-card:nth-child(odd) { transform: rotate(-3deg); }
+.memory-card:nth-child(even) { transform: rotate(3deg); }
+
+.memory-card:hover {
+    transform: rotate(0deg) scale(1.1) translateY(-10px);
+    z-index: 20;
+    box-shadow: 0 15px 30px rgba(216, 27, 96, 0.3);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; /* Keeps faces from looking stretched */
+    border-radius: 2px;
+}
+
+.memory-card p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.9rem;
+    margin: 10px 0 0 0;
+    color: #555;
+}
+
+#lightbox {
+    position: fixed;
+    z-index: 2000; /* Stays above everything else */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none; /* Controlled by JS */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: zoom-out;
+}
+
+#lightbox-img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    animation: zoomIn 0.3s ease;
+}
+
+#lightbox-caption {
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999; /* Make this a huge number so it's on top of EVERYTHING */
+    display: none; /* JS will change this to 'flex' */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Ensure the image doesn't get squashed */
+#lightbox-img {
+    max-width: 85%;
+    max-height: 75%;
+    object-fit: contain;
+    border: 4px solid white;
+}
+
+.cake-game-container {
+    padding: 40px;
+    text-align: center;
+    background: white;
+    border-radius: 30px;
+    border: 3px solid #ff69b4;
+    margin-bottom: 20px;
+}
+
+.interactive-cake {
+    font-size: 5rem;
+    position: relative;
+    display: inline-block;
+    margin: 20px 0;
+}
+
+.candle {
+    position: absolute;
+    top: -30px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    user-select: none;
+}
+
+/* Position candles on top of the cake */
+.candle:nth-child(1) { left: 10px; }
+.candle:nth-child(2) { left: 45px; }
+.candle:nth-child(3) { left: 80px; }
+
+.candle.blown {
+    opacity: 0.3;
+    transform: translateY(-20px) scale(0.5);
+    pointer-events: none;
+}
+
+#game-status {
+    font-weight: bold;
+    color: #d81b60;
+    margin-top: 10px;
+}
+
+.garden-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows you to click things 'behind' the trees */
+    z-index: -1; /* Keeps it behind your main card */
+    overflow: hidden;
+}
+
+.tree {
+    position: fixed;
+    bottom: -20px;
+    font-size: 8rem;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.1));
+    z-index: 1;
+}
+
+.left-tree { left: -20px; transform: rotate(5deg); }
+.right-tree { right: -20px; transform: rotate(-5deg); }
+
+.string-lights {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+    letter-spacing: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+/* Floating Flower Animations */
+.flower {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.6;
+    animation: floatFlower 6s infinite ease-in-out;
+}
+
+.f1 { top: 10%; left: 5%; animation-delay: 0s; }
+.f2 { top: 15%; right: 10%; animation-delay: 2s; }
+.f3 { bottom: 20%; left: 15%; animation-delay: 4s; }
+.f4 { bottom: 10%; right: 5%; animation-delay: 1s; }
+
+@keyframes floatFlower {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(20deg); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #fff, 0 0 10px #ffd700; }
+    to { text-shadow: 0 0 20px #fff, 0 0 30px #ff69b4; }
+}
+
+#next-bday-clock {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid #ff69b4;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 1000;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    animation: slideInUp 1s ease-out;
+}
+
+#next-bday-clock h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    color: #d81b60;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countdown-timer {
+    display: flex;
+    gap: 10px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-unit span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.time-unit p {
+    font-size: 0.6rem;
+    margin: 0;
+    color: #777;
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.sticker-pop {
+    display: flex;
+    justify-content: space-around; /* Distributes them to the sides */
+    width: 100%;
+    margin: 20px 0;
+}
+
+.sticker-left, .sticker-right {
+    width: 100px; /* Made them slightly bigger like the video */
+    height: auto;
+    opacity: 0; 
+    transform: scale(0);
+}
+
+/* We create a special class that JS will add to trigger the animation */
+.animate-stickers {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.secret-letter-section {
+    margin-top: 50px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #f4d03f; /* Gold color */
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.5s;
+    border-radius: 10px;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.wax-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: #b03a2e;
+    color: white;
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    line-height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: none; /* Hidden until clicked */
+    z-index: 2000;
+    text-align: left;
+    font-family: 'Dancing Script', cursive; /* Use a handwriting font */
+    color: #333;
+}
+
+.letter-open .letter {
+    display: block;
+    animation: slideUpLetter 0.6s forwards;
+}
+
+@keyframes slideUpLetter {
+    from { transform: translateY(0); opacity: 0; }
+    to { transform: translateY(-150px); opacity: 1; }
+}.secret-letter-section {
+    margin-top: 50px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #f4d03f; /* Gold color */
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.5s;
+    border-radius: 10px;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.wax-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: #b03a2e;
+    color: white;
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    line-height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+
+
+.letter-open .letter {
+    display: block;
+    animation: slideUpLetter 0.6s forwards;
+}
+
+@keyframes slideUpLetter {
+    from { transform: translateY(0); opacity: 0; }
+    to { transform: translateY(-150px); opacity: 1; }
+}
+.letter {
+    /* ... existing styles ... */
+    transform: rotate(-2deg); /* Makes it look like a real paper thrown on a desk */
+    border: 1px dashed #ccc;
+    background: #fffdf0; /* Slightly yellow paper look */
+}
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    background: #fffdf0; 
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Stronger shadow so it pops out */
+    display: none; 
+    z-index: 9999; /* This makes it stay ON TOP of the certificate */
+    text-align: left;
+    font-family: 'Dancing Script', cursive;
+    color: #333;
+    transform: rotate(-2deg);
+    border: 1px dashed #ccc;
+}

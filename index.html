@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise!</title>
+    <link rel="stylesheet" href="bday.css">
+
+</head>
+
+<body>
+    <div class="garden-background">
+        <div class="tree left-tree">🌳</div>
+        <div class="tree right-tree">🌳</div>
+
+        <div class="flower f1">🌸</div>
+        <div class="flower f2">🌺</div>
+        <div class="flower f3">🌷</div>
+        <div class="flower f4">🌼</div>
+
+        <div class="string-lights">
+            💡 ✨ 💡 ✨ 💡 ✨ 💡 ✨ 💡 ✨ 💡 ✨ 💡
+        </div>
+    </div>
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="heart-loader">💝</div>
+            <h2 id="loader-text">A special surprise for Aastha...</h2>
+            <button id="unlock-btn" onclick="unlockSite()">Unlock Birthday Surprise 🔓</button>
+        </div>
+    </div>
+    <canvas id="confetti"></canvas>
+    <div class="bg-decorations">
+        <div class="top-decorations">
+            <div class="corner-cluster left-top">🎈🎈</div>
+            <div class="corner-cluster right-top">🎈🎈</div>
+        </div>
+        <div class="side-group left">
+            <div class="balloon-cluster">🎈🎈🎈</div>
+            <div class="gift-box">🎁</div>
+        </div>
+
+        <div class="side-group right">
+            <div class="balloon-cluster">🎈🎈🎈</div>
+            <div class="gift-box">🎁</div>
+        </div>
+
+        <div class="sparkles">✨ ✨ ✨</div>
+    </div>
+    <div class="card">
+        <div class="balloon balloon-left">🎈</div>
+        <div class="balloon balloon-right">🎈</div>
+
+        <div class="cake-container">
+            <div class="cake">🎂</div>
+            <div class="glow"></div>
+        </div>
+        <div class="banner">✨ 💖 ✨</div>
+        <h1 class="bounce">Happiest Birthdayyy Aasthaa!</h1>
+
+        <div class="photo-container">
+            <img src="aastha.jpg" alt="Birthday Girl" class="profile-pic">
+        </div>
+
+        <div class="content">
+            <button id="open-btn" onclick="startQuest()">Click for a Message 💌</button>
+
+            <div id="quest-box" class="hidden">
+                <div class="quest-content">
+                    <h3>🔒 Friend Verification Required</h3>
+                    <p id="riddle-text">Before you see your gift, answer this:</p>
+                    <p><strong>"Who is your favourite person? Hint: Its me 😎"</strong></p>
+                    <input type="text" id="quest-answer" placeholder="Type answer here...">
+                    <button onclick="checkAnswer()">Unlock Gift 🎁</button>
+                    <p id="error-msg" style="color: red; display: none;">Wrong! Are you sure you're the real Aastha? 🤨
+                    </p>
+                </div>
+            </div>
+
+            <div id="message-box" class="hidden">
+                <div id="birthday-cake-game" class="hidden">
+                    <div class="cake-game-container">
+                        <h2 class="game-instruction">Make a wish and blow the candles! 🎂</h2>
+                        <div class="interactive-cake">
+                            <div class="candle" onclick="blowCandle(this)">🔥</div>
+                            <div class="candle" onclick="blowCandle(this)">🔥</div>
+                            <div class="candle" onclick="blowCandle(this)">🔥</div>
+                            <div class="cake-body">🎂</div>
+                        </div>
+                        <p id="game-status">3 candles left...</p>
+                    </div>
+                </div>
+
+                <div id="final-surprise-content" class="hidden">
+
+                    <div class="sticker-pop">
+                        <img src="https://media.tenor.com/7S_m9pL6v68AAAAC/bubu-dudu-sseeyall.gif" class="sticker-left">
+                        <img src="https://media.tenor.com/Z9_33Y7Z_68AAAAC/peach-goma-love.gif" class="sticker-right">
+                    </div>
+
+                    <p>"Happy Birthday Aastha! 🥂 You’ve officially survived 3 years of being my best friend. That’s a
+                        huge
+                        achievement😎😎! Your prize is... well, me. Hope your day is filled with cake, presents, and
+                        zero
+                        stress. Sada sukhi raho 😁😁😁! 🎁"</p>
+                    <div class="memory-lane">
+                        <h3 class="gallery-title">📸 Memory Lane</h3>
+                        <div class="photo-grid">
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="Aastha chair.jpg" alt="Memory 1">
+                                <p>❤️❤️❤️ ✨</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha flower.jpg" alt="Memory 2">
+                                <p>😍💕</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha goggles.jpg" alt="Memory 3">
+                                <p>stay crazy🤣 📍</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha hbday.jpg" alt="Memory 4">
+                                <p>Happy Birthday Aastha! 🎉</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha selfie.jpg" alt="Memory 5">
+                                <p>Best Birthday Ever! 🎈</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha white shirt.jpg" alt="Memory 6">
+                                <p>Smiling Always! 😊</p>
+                            </div>
+                            <div class="memory-card" onclick="openLightbox(this)" style="cursor: pointer;">
+                                <img src="aastha yellow.jpg" alt="Memory 7">
+                                <p>Sunshine Vibes! ☀️</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="certificate">
+                    <div class="cert-border">
+                        <div class="cert-content">
+                            <h3>Certificate of Excellence</h3>
+                            <p>This is to certify that</p>
+                            <h2 class="recipient-name">Aastha Pari</h2>
+                            <p>has successfully completed</p>
+                            <div class="cert-stat">3 Years of Best-Friendship</div>
+                            <p>and is hereby awarded the title of</p>
+                            <h4 class="title-award">Best Friend of the Year 🏆</h4>
+                            <div class="cert-footer">
+                                <span class="signature">Freindship Inc.</span>
+                                <span class="date" id="current-date"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="download-btn" onclick="downloadCertificate()"
+                        style="margin-top:15px; background:#d4af37; color:black; border:none; padding:10px; border-radius:5px; cursor:pointer;">Download
+                        Certificate 📥</button>
+                </div>
+
+                <div class="vibe-selector">
+                    <p>Choose your vibe:</p>
+                    <div class="vibe-buttons">
+                        <button class="vibe-btn pink" onclick="changeVibe('#ffe4e1', '#ff69b4', '🌸')"></button>
+                        <button class="vibe-btn blue" onclick="changeVibe('#e0f7fa', '#00bcd4', '💎')"></button>
+                        <button class="vibe-btn purple" onclick="changeVibe('#f3e5f5', '#9c27b0', '✨')"></button>
+                        <button class="vibe-btn dark" onclick="changeVibe('#2c3e50', '#ecf0f1', '🌙')"></button>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span id="friendship-days">0</span>
+                        <p>Days of Friendship</p>
+                    </div>
+                    <div class="stat-item">
+                        <span id="her-age">0</span>
+                        <p>Years Old Today</p>
+                    </div>
+                </div>
+                <div class="wish-jar-section">
+                    <div class="jar-container" onclick="openWish()">
+                        <div class="jar-cap"></div>
+                        <div class="jar">
+                            <div class="wish-note">✨ Click to pull a wish ✨</div>
+                        </div>
+                        <div class="jar-label">Aastha's Wish Jar</div>
+                    </div>
+                    <p id="wish-display" class="hidden"></p>
+                </div>
+                <div class="time-capsule-section">
+                    <h3>⏳ Birthday Time Capsule</h3>
+                    <p>Write a message to yourself (or us) for next year. It will be "locked" until Feb 2nd, 2027!
+                    </p>
+
+                    <div id="capsule-input-area">
+                        <textarea id="capsule-text" placeholder="Dear Aastha, next year I hope..."></textarea>
+                        <button onclick="sealCapsule()">Seal the Capsule 🔒</button>
+                    </div>
+
+                    <div id="capsule-sealed" class="hidden">
+                        <div class="capsule-icon">🔒</div>
+                        <p>Your message has been sealed and buried! See you next year.</p>
+                        <button onclick="checkCapsule()">Try to Peek? 👀</button>
+                    </div>
+                </div>
+                <div class="secret-letter-section">
+                    <div class="envelope-wrapper" onclick="openLetter()">
+                        <div class="envelope">
+                            <div class="wax-seal">A</div>
+                        </div>
+                        <div class="letter" id="secret-pari-letter">
+                            <h3>📜 Official Bestie Performance Review</h3>
+                            <p><strong>Recipient:</strong> Aastha (The Pari who isn't always a Pari 🙄)</p>
+                            <p>
+                                Congratulations! You have completed another year of being my best friend without
+                                getting fired. It’s a miracle, honestly.
+                            </p>
+                            <ul>
+                                <li><strong>Drama Quotient:</strong> 10/10 (Too high, please reduce)</li>
+                                <li><strong>Listening Skills:</strong> 2/10 (Only hears "food" and "chutti")
+                                </li>
+                                <li><strong>Compatibility:</strong> 100/10 (Your only good quality)</li>
+                            </ul>
+                            <p>
+                                Stay weird, stay crazy, aur jaldi se jaldi CA ban jaao phir Uganda bhi to bhaagna hai
+                                😎🤞.
+                                Happy Birthday, Aastha! 🥂
+                            </p>
+                            <p>— Signed, your second best friend after Naman, Amit</p>
+                        </div>
+                        <p class="letter-hint">Psst... there's one more secret here. Click the envelope! 👆</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <audio id="birthday-music" loop>
+            <source src="happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function startQuest() {
+            // 1. Hide the initial button
+            document.getElementById('open-btn').style.display = 'none';
+
+            // 2. Show the Quest Box
+            document.getElementById('quest-box').classList.remove('hidden');
+
+            // 3. Optional: Play a "locked" sound or just start music softly
+            const music = document.getElementById('birthday-music');
+            if (music) music.volume = 0.3; // Low volume during quest
+            if (music) music.play();
+        }
+        // 1. Define the secret answer here (Lower case)
+        const SECRET_ANSWER = "amit";
+
+        function startQuest() {
+            // Hide initial button, show the riddle box
+            document.getElementById('open-btn').style.display = 'none';
+            const questBox = document.getElementById('quest-box');
+            if (questBox) questBox.classList.remove('hidden');
+
+            // Start music softly
+            const music = document.getElementById('birthday-music');
+            if (music) {
+                music.volume = 0.3;
+                music.play().catch(e => console.log("Music blocked until interaction"));
+            }
+        }
+
+        let candlesLeft = 3;
+
+        function checkAnswer() {
+            const input = document.getElementById('quest-answer');
+            const questBox = document.getElementById('quest-box');
+            const messageBox = document.getElementById('message-box');
+            const cakeGame = document.getElementById('birthday-cake-game');
+            const userAnswer = input.value.toLowerCase().trim();
+
+            if (userAnswer === "amit") {
+                questBox.style.display = "none";
+                messageBox.classList.remove("hidden");
+                messageBox.style.display = "block";
+
+                // Show the Cake Game first
+                cakeGame.classList.remove("hidden");
+
+                // Hide the rest of the surprise for now
+                document.getElementById('final-surprise-content').classList.add("hidden");
+
+                confetti({ particleCount: 50, spread: 50 });
+                updateBirthdayLogic();
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function blowCandle(candle) {
+            if (!candle.classList.contains('blown')) {
+                candle.classList.add('blown');
+                candle.innerText = "💨"; // Smoke emoji
+                candlesLeft--;
+
+                document.getElementById('game-status').innerText =
+                    candlesLeft > 0 ? `${candlesLeft} candles left...` : "Yay! All blown! ✨";
+
+                if (candlesLeft === 0) {
+                    setTimeout(revealFinalSurprise, 1000);
+                }
+            }
+        }
+
+        function revealFinalSurprise() {
+            // 1. Hide the cake game
+            document.getElementById('birthday-cake-game').style.display = "none";
+
+            // 2. Show the surprise content
+            const finalContent = document.getElementById('final-surprise-content');
+            finalContent.classList.remove("hidden");
+            finalContent.style.display = "block";
+
+            // 3. TRIGGER THE STICKERS (Add the animation class)
+            const leftSticker = document.querySelector('.sticker-left');
+            const rightSticker = document.querySelector('.sticker-right');
+
+            if (leftSticker) leftSticker.classList.add('animate-stickers');
+            if (rightSticker) rightSticker.classList.add('animate-stickers');
+
+            // 4. Everything else (Confetti, Hearts, etc.)
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.7 }
+            });
+            openSurprise();
+        }
+
+        function updateBirthdayLogic() {
+            // 1. Counters
+            const friendshipStart = new Date('2023-04-01');
+            const birthDate = new Date('2009-02-02');
+            const today = new Date();
+
+            const diffDays = Math.floor((today - friendshipStart) / (1000 * 60 * 60 * 24));
+            document.getElementById('friendship-days').innerText = diffDays.toLocaleString();
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('her-age').innerText = age;
+
+            // 2. Certificate Date
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = today.toLocaleDateString(undefined, options);
+        }
+
+        // Keep your existing Download function here too
+
+
+        function unlockSite() {
+            const preloader = document.getElementById('preloader');
+
+            // 1. Fade out the preloader
+            preloader.classList.add('preloader-hidden');
+
+            // 2. Play a quick "Welcome" confetti burst
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // 3. Optional: Auto-start the music here if you want it to play immediately
+            // const music = document.getElementById('birthday-music');
+            // music.play();
+        }
+        function changeVibe(bgColor, accentColor, emoji) {
+            // 1. Change Background
+            document.body.style.background = bgColor;
+
+            // 2. Change Card Border and Text Colors
+            const card = document.querySelector('.card');
+            card.style.borderColor = accentColor;
+
+            const title = document.querySelector('h1');
+            title.style.color = accentColor;
+
+            // 3. Change all buttons
+            const openBtn = document.getElementById('open-btn');
+            if (openBtn) openBtn.style.background = accentColor;
+
+            // 4. Update the Banner Emoji
+            const banner = document.querySelector('.banner');
+            banner.innerHTML = `${emoji} 💖 ${emoji}`;
+
+            // 5. Fire a tiny burst of confetti in the new color!
+            confetti({
+                particleCount: 40,
+                colors: [accentColor, '#ffffff']
+            });
+        }
+        function openSurprise() {
+
+            // Add this inside the openSurprise() function
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString(undefined, options);
+            // 1. Get the elements
+            const messageBox = document.getElementById('message-box');
+            const btn = document.getElementById('open-btn');
+            const music = document.getElementById('birthday-music');
+
+            // 2. Reveal Message & Hide Button
+            messageBox.classList.remove('hidden');
+            if (btn) btn.style.display = 'none';
+
+            // 3. Play Music
+            if (music) {
+                music.play().catch(e => console.log("Music blocked by browser"));
+            }
+
+            // 4. Trigger Confetti
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+
+            // 5. Run the Counters
+            const friendshipStart = new Date('2023-04-01'); // Date you met
+            const birthDate = new Date('2009-02-02');       // Her birthday
+            const today = new Date();
+
+            // Calculate Days of Friendship
+            const diffDays = Math.floor((today - friendshipStart) / (1000 * 60 * 60 * 24));
+            document.getElementById('friendship-days').innerText = diffDays.toLocaleString();
+
+            // Calculate Age
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('her-age').innerText = age;
+            // Add this inside the openSurprise() function
+            const heartCount = 10;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-50px';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.transition = 'all 3s ease-out';
+                heart.style.zIndex = '1000';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.style.bottom = '100vh';
+                    heart.style.opacity = '0';
+                    heart.style.transform = `translateX(${(Math.random() - 0.5) * 200}px)`;
+                }, 100);
+
+                // Clean up hearts from memory after animation
+                setTimeout(() => heart.remove(), 3000);
+                const messageBox = document.getElementById('message-box');
+                messageBox.classList.remove('hidden');
+
+                // NEW: Smoothly scroll to the message so the top isn't cut off
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        const wishes = [
+            "I wish for 100 more years of us being annoying together! 💖",
+            "May your day be as bright as your smile! ✨",
+            "A free treat from me (Amit) whenever you want! 🍦",
+            "I wish you always stay as crazy as you are now! 😂",
+            "Infinite happiness and zero stress for my best friend! 🥂",
+            "A year full of new adventures and late-night talks! 🌙"
+        ];
+
+        function openWish() {
+            const display = document.getElementById('wish-display');
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+
+            display.innerText = randomWish;
+            display.classList.remove('hidden');
+            display.style.display = 'block';
+
+            // Tiny confetti burst when a wish is pulled
+            confetti({
+                particleCount: 30,
+                spread: 50,
+                origin: { y: 0.8 },
+                colors: ['#ff69b4', '#d4af37']
+            });
+        }
+        function sealCapsule() {
+            const text = document.getElementById('capsule-text').value;
+            if (text.trim() === "") {
+                alert("You can't seal an empty capsule!");
+                return;
+            }
+
+            // Save to browser memory
+            localStorage.setItem('aastha_capsule_2026', text);
+
+            // UI Change
+            document.getElementById('capsule-input-area').style.display = 'none';
+            document.getElementById('capsule-sealed').classList.remove('hidden');
+
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                colors: ['#2c3e50', '#ff69b4']
+            });
+        }
+
+        function checkCapsule() {
+            const today = new Date();
+            const nextBirthday = new Date('2027-02-02');
+
+            if (today < nextBirthday) {
+                alert("Nice try! ✋ The capsule is magnetically sealed until February 2nd, 2027. Come back then!");
+            } else {
+                const savedMessage = localStorage.getItem('aastha_capsule_2026');
+                alert("The capsule has opened! Your message was: " + savedMessage);
+            }
+        }
+        function openLightbox(element) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCap = document.getElementById('lightbox-caption');
+
+            // 1. Grab data from the clicked card
+            const imgSrc = element.querySelector('img').src;
+            const captionText = element.querySelector('p').innerText;
+
+            // 2. Set the lightbox content
+            lightboxImg.src = imgSrc;
+            lightboxCap.innerText = captionText;
+
+            // 3. FORCE it to show up
+            lightbox.style.display = 'flex';
+            lightbox.classList.remove('hidden');
+
+            console.log("Lightbox opened for: " + captionText);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+            lightbox.classList.add('hidden');
+        }
+        function downloadCertificate() {
+            const certificate = document.querySelector('.certificate');
+            const downloadBtn = document.getElementById('download-btn');
+
+            // Hide the button so it doesn't show up in the photo
+            downloadBtn.style.display = 'none';
+
+            html2canvas(certificate, {
+                scale: 2, // Higher quality
+                backgroundColor: "#ffffff",
+                useCORS: true // Helps with loading images if any
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Aastha_Best_Friend_Certificate.png';
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+
+                // Bring the button back
+                downloadBtn.style.display = 'block';
+
+                // Extra confetti for the achievement!
+                confetti({ particleCount: 50, colors: ['#d4af37', '#ffffff'] });
+            });
+        }
+        function createPetal() {
+            const petal = document.createElement('div');
+            const petals = ['🌸', '🌷', '✨', '🍃'];
+            petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.position = 'fixed';
+            petal.style.top = '-20px';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = Math.random() * 15 + 10 + 'px';
+            petal.style.zIndex = '0';
+            petal.style.transition = `transform ${Math.random() * 5 + 5}s linear, top ${Math.random() * 5 + 5}s linear`;
+
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.style.top = '110vh';
+                petal.style.transform = `translateX(${Math.random() * 100 - 50}px) rotate(${Math.random() * 360}deg)`;
+            }, 100);
+
+            setTimeout(() => petal.remove(), 10000);
+        }
+
+        // Start falling petals every 1 second after she unlocks the surprise
+        setInterval(createPetal, 1000);
+        function startCountdown() {
+            const countdown = () => {
+                const nextBirthday = new Date("February 2, 2027 00:00:00").getTime();
+                const now = new Date().getTime();
+                const diff = nextBirthday - now;
+
+                // Math for time units
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                // Update HTML
+                document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+                document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+                document.getElementById("mins").innerText = m < 10 ? "0" + m : m;
+                document.getElementById("secs").innerText = s < 10 ? "0" + s : s;
+            };
+
+            setInterval(countdown, 1000);
+        }
+
+        // Call this function inside your unlockSite() or updateBirthdayLogic()
+        startCountdown();
+        function openLetter() {
+            const wrapper = document.querySelector('.envelope-wrapper');
+            wrapper.classList.toggle('letter-open');
+
+            // Extra hearts when the letter opens!
+            if (wrapper.classList.contains('letter-open')) {
+                confetti({
+                    particleCount: 40,
+                    spread: 60,
+                    colors: ['#ff0000', '#ff69b4']
+                });
+            }
+        }
+
+    </script>
+    <div id="lightbox" class="hidden" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Full View">
+        <p id="lightbox-caption"></p>
+    </div>
+    <div id="next-bday-clock">
+        <h4>Next Celebration In:</h4>
+        <div class="countdown-timer">
+            <div class="time-unit"><span id="days">00</span>
+                <p>Days</p>
+            </div>
+            <div class="time-unit"><span id="hours">00</span>
+                <p>Hrs</p>
+            </div>
+            <div class="time-unit"><span id="mins">00</span>
+                <p>Min</p>
+            </div>
+            <div class="time-unit"><span id="secs">00</span>
+                <p>Sec</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
